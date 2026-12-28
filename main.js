@@ -1240,14 +1240,16 @@ class Sureflap extends utils.Adapter {
     }
 
     /**
-     * sets global online status to the adapter
+     * sets global online and offline status to the adapter
      */
     setGlobalOnlineStatusToAdapter() {
         this.log.silly(`setting global online status to adapter`);
 
         if (this.allDevicesOnline !== undefined && this.allDevicesOnline !== this.allDevicesOnlinePrev) {
-            const objName = 'info.all_devices_online';
-            this.setState(objName, this.allDevicesOnline, true);
+            const objNameOnline = 'info.all_devices_online';
+            const objNameOffline = 'info.some_devices_offline';
+            this.setState(objNameOnline, this.allDevicesOnline, true);
+            this.setState(objNameOffline, !this.allDevicesOnline, true);
         }
     }
 
@@ -2199,7 +2201,7 @@ class Sureflap extends utils.Adapter {
     }
 
     /**
-     * sets online status of devices to the adapter
+     * sets online and offline status of devices to the adapter
      *
      * @param {string} prefix a prefix string
      * @param {number} hid a household id
@@ -2219,14 +2221,14 @@ class Sureflap extends utils.Adapter {
                 !this.objectContainsPath(this.devicesPrev[hid][deviceIndex], 'status.online') ||
                 this.devices[hid][deviceIndex].status.online !== this.devicesPrev[hid][deviceIndex].status.online
             ) {
-                let objName = `${prefix}.${this.devices[hid][deviceIndex].name}.` + `online`;
+                let objName = `${prefix}.${this.devices[hid][deviceIndex].name}`;
                 if (this.hasParentDevice(this.devices[hid][deviceIndex])) {
-                    objName =
-                        `${prefix}.${this.getParentDeviceName(this.devices[hid][deviceIndex])}.${
-                            this.devices[hid][deviceIndex].name
-                        }.` + `online`;
+                    objName = `${prefix}.${this.getParentDeviceName(this.devices[hid][deviceIndex])}.${
+                        this.devices[hid][deviceIndex].name
+                    }`;
                 }
-                this.setState(objName, this.devices[hid][deviceIndex].status.online, true);
+                this.setState(`${objName}.online`, this.devices[hid][deviceIndex].status.online, true);
+                this.setState(`${objName}.offline`, !this.devices[hid][deviceIndex].status.online, true);
             }
             this.warnings[DEVICE_ONLINE_STATUS_MISSING][`${hid}_${deviceIndex}`] = false;
         }
@@ -3483,6 +3485,15 @@ class Sureflap extends utils.Adapter {
                                                         );
                                                         promiseArray.push(
                                                             this.setObjectNotExistsAsync(
+                                                                `${objName}.offline`,
+                                                                this.buildStateObject(
+                                                                    'if device is offline',
+                                                                    'indicator.maintenance.unreach',
+                                                                ),
+                                                            ),
+                                                        );
+                                                        promiseArray.push(
+                                                            this.setObjectNotExistsAsync(
                                                                 `${objName}.serial_number`,
                                                                 this.buildStateObject(
                                                                     'serial number of device',
@@ -3610,7 +3621,7 @@ class Sureflap extends utils.Adapter {
     }
 
     /**
-     * creates online, battery, battery_percentage, serial_number, rssi and versions data structures in the adapter
+     * creates online, offline, battery, battery_percentage, serial_number, rssi and versions data structures in the adapter
      *
      * @param {number} hid a household id
      * @param {number} deviceIndex a device index
@@ -3624,6 +3635,12 @@ class Sureflap extends utils.Adapter {
                 this.setObjectNotExistsAsync(
                     `${objName}.online`,
                     this.buildStateObject('if device is online', 'indicator.reachable'),
+                ),
+            );
+            promiseArray.push(
+                this.setObjectNotExistsAsync(
+                    `${objName}.offline`,
+                    this.buildStateObject('if device is offline', 'indicator.maintenance.unreach'),
                 ),
             );
             promiseArray.push(

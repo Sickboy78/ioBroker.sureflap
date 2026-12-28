@@ -1264,6 +1264,68 @@ describe('Sureflap', () => {
         });
     });
 
+    // ─── online / offline status ──────────────────────────────────────────────
+
+    describe('setOnlineStatusToAdapter', () => {
+        beforeEach(() => {
+            adapter.setState = sinon.stub();
+            adapter.devicesPrev = {};
+        });
+
+        for (const online of [true, false]) {
+            it(`sets offline to the opposite of online (${online}) for hub and child device`, () => {
+                adapter.devices = {
+                    10: [
+                        { id: 1, name: 'Hub', product_id: DEVICE_TYPE_HUB, status: { online } },
+                        {
+                            id: 2,
+                            name: 'Flap',
+                            product_id: DEVICE_TYPE_CAT_FLAP,
+                            parent_device_id: 1,
+                            parent: { id: 1, name: 'Hub' },
+                            status: { online },
+                        },
+                    ],
+                };
+
+                adapter.setOnlineStatusToAdapter('Home', 10, 0);
+                adapter.setOnlineStatusToAdapter('Home', 10, 1);
+
+                expect(adapter.setState.args).to.deep.equal([
+                    ['Home.Hub.online', online, true],
+                    ['Home.Hub.offline', !online, true],
+                    ['Home.Hub.Flap.online', online, true],
+                    ['Home.Hub.Flap.offline', !online, true],
+                ]);
+            });
+        }
+
+        it('does not write states when the status is unchanged', () => {
+            adapter.devices = { 10: [{ id: 1, name: 'Hub', status: { online: true } }] };
+            adapter.devicesPrev = { 10: [{ id: 1, name: 'Hub', status: { online: true } }] };
+
+            adapter.setOnlineStatusToAdapter('Home', 10, 0);
+
+            expect(adapter.setState).to.not.have.been.called;
+        });
+    });
+
+    describe('setGlobalOnlineStatusToAdapter', () => {
+        for (const online of [true, false]) {
+            it(`sets some_devices_offline to the opposite of all_devices_online (${online})`, () => {
+                adapter.setState = sinon.stub();
+                adapter.allDevicesOnline = online;
+
+                adapter.setGlobalOnlineStatusToAdapter();
+
+                expect(adapter.setState.args).to.deep.equal([
+                    ['info.all_devices_online', online, true],
+                    ['info.some_devices_offline', !online, true],
+                ]);
+            });
+        }
+    });
+
     // ─── _warnOnce ────────────────────────────────────────────────────────────
 
     describe('_warnOnce', () => {

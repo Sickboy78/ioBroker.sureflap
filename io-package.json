@@ -268,6 +268,19 @@
       "native": {}
     },
     {
+      "_id": "info.some_devices_offline",
+      "type": "state",
+      "common": {
+        "role": "indicator.maintenance.unreach",
+        "name": "If some devices are offline",
+        "type": "boolean",
+        "read": true,
+        "write": false,
+        "def": false
+      },
+      "native": {}
+    },
+    {
       "_id": "info.offline_devices",
       "type": "state",
       "common": {
