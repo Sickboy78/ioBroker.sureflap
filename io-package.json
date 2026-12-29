@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "sureflap",
-    "version": "3.4.4",
+    "version": "3.5.0",
     "news": {
+      "3.5.0": {
+        "en": "added offline state to devices and info.some_devices_offline",
+        "de": "offline Status für Geräte und info.some_devices_offline hinzugefügt",
+        "ru": "Слава Украины",
+        "pt": "adicionou estado offline a dispositivos e info.some_devices_offline",
+        "nl": "offlinestatus toegevoegd aan apparaten en info.some_devices_offline",
+        "fr": "ajout de l'état hors ligne aux appareils et à info.some_devices_offline",
+        "it": "aggiunto lo stato offline e info.some_devices_offline",
+        "es": "añadió estado offline a devices e info.some_devices_offline",
+        "pl": "dodano stan offline do urządzeń i info.some_devices_offline",
+        "uk": "додано стан автономного режиму на пристрої та info.some_devices_offline",
+        "zh-cn": "为设备和 info.some_devices_offline 添加了离线状态"
+      },
       "3.4.4": {
         "en": "reduce log messages and add node 26 to test matrix",
         "de": "Logmeldungen reduziert und node 26 zur Testmatrix hinzugefügt",
@@ -80,19 +93,6 @@
         "pl": "dodano nieznany ruch zwierzaka",
         "uk": "додано невідомий рух вихованця",
         "zh-cn": "添加未知宠物移动"
-      },
-      "3.2.0": {
-        "en": "made pet assignment controllable",
-        "de": "Haustiere können zu Geräten zugeordnet oder von diesen entfernt werden",
-        "ru": "Слава Украины",
-        "pt": "tornou a atribuição de animais de estimação controlável",
-        "nl": "huisdiertoewijzing controleerbaar gemaakt",
-        "fr": "a rendu l'assignation des animaux de compagnie contrôlable",
-        "it": "ha reso controllabile l'assegnazione degli animali domestici",
-        "es": "hacer controlable la asignación de mascotas",
-        "pl": "możliwość kontrolowania przydziału zwierząt domowych",
-        "uk": "зробили призначення домашніх улюбленців контрольованим",
-        "zh-cn": "使宠物任务可控"
       }
     },
     "titleLang": {

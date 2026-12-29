@@ -192,7 +192,7 @@ from [Sure Petcare®](https://www.surepetcare.com/en-us/press).
   ### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 3.5.0 (2026-12-29)
 
 * (Sickboy78) dependency updates
 * (Sickboy78) added offline state to devices and info.some_devices_offline
@@ -219,10 +219,6 @@ from [Sure Petcare®](https://www.surepetcare.com/en-us/press).
 
 * (Sickboy78) dependency updates
 * (Sickboy78) migration to npm trusted publishing
-
-### 3.4.0 (2025-08-11)
-
-* (Sickboy78) removed deprecated util.promisify
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

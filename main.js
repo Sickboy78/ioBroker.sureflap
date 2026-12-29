@@ -18,7 +18,7 @@ const utils = require('@iobroker/adapter-core');
 // const fs = require("node:fs");
 const SurepetApi = require('./lib/surepet-api');
 
-const ADAPTER_VERSION = '3.4.1';
+const ADAPTER_VERSION = '3.5.0';
 
 // Constants - data update frequency
 const RETRY_FREQUENCY_LOGIN = 60;
